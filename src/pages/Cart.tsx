@@ -73,9 +73,11 @@ const Cart = () => {
             <div className="flex justify-between"><span className="text-muted-foreground">Shipping</span><span className="font-semibold">Free</span></div>
             <div className="border-t border-border pt-3 flex justify-between text-base"><span className="font-semibold">Total</span><span className="font-bold">${totalPrice.toFixed(2)}</span></div>
           </div>
-          <Button className="w-full mt-8 bg-accent text-accent-foreground hover:bg-copper-light font-body font-semibold py-6 rounded">
-            Proceed to Checkout
-          </Button>
+          <Link to="/checkout">
+            <Button className="w-full bg-accent text-accent-foreground hover:bg-copper-light font-body font-semibold py-6 rounded">
+              Proceed to Checkout
+            </Button>
+          </Link>
         </div>
       </div>
     </main>
