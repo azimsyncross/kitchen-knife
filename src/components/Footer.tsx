@@ -72,8 +72,13 @@ const Footer = () => (
           </div>
         </div>
       </div>
-      <div className="border-t border-primary-foreground/10 mt-12 pt-8 text-sm opacity-50 text-center">
-        © {new Date().getFullYear()} PanVero. All rights reserved.
+      <div className="border-t border-primary-foreground/10 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm opacity-50">
+        <p>© {new Date().getFullYear()} PanVero. All rights reserved.</p>
+        <div className="flex gap-4">
+          <Link to="/privacy-policy" className="hover:opacity-100 transition-opacity">Privacy Policy</Link>
+          <Link to="/terms-of-service" className="hover:opacity-100 transition-opacity">Terms of Service</Link>
+          <Link to="/refund-policy" className="hover:opacity-100 transition-opacity">Refund Policy</Link>
+        </div>
       </div>
     </div>
   </footer>
