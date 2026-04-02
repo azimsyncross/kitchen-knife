@@ -28,7 +28,7 @@ const Navbar = () => {
         </button>
 
         <Link to="/" className="font-heading text-xl md:text-2xl font-bold tracking-tight text-foreground">
-          AMERICAN<span className="text-copper">KITCHEN</span>
+          PAN<span className="text-copper">VERO</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-8">

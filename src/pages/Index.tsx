@@ -155,7 +155,7 @@ const Index = () => (
         Ready to Upgrade Your Kitchen?
       </h2>
       <p className="text-muted-foreground mb-8 max-w-md mx-auto">
-        Join thousands of home cooks who trust American Kitchen for quality cookware.
+        Join thousands of home cooks who trust PanVero for quality cookware.
       </p>
       <Link to="/shop">
         <Button size="lg" className="bg-accent text-accent-foreground hover:bg-copper-light font-body font-semibold px-10 py-6 text-base rounded">
