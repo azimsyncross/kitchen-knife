@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
+import { Mail, Phone, MapPin, ShieldCheck, CreditCard, Lock } from "lucide-react";
 
 const Footer = () => (
   <footer className="bg-primary text-primary-foreground">
     <div className="container py-16">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-        <div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+        <div className="lg:col-span-1">
           <h3 className="font-heading text-xl font-bold mb-4">
-            AMERICAN<span className="text-copper">KITCHEN</span>
+            PAN<span className="text-copper">VERO</span>
           </h3>
           <p className="text-sm opacity-70 leading-relaxed">
             Premium cookware made in the USA. No gimmicks, just great cookware built to last a lifetime.
@@ -25,22 +26,54 @@ const Footer = () => (
           <h4 className="font-body text-sm font-semibold uppercase tracking-wider mb-4">Support</h4>
           <ul className="space-y-2 text-sm opacity-70">
             <li><Link to="/faq" className="hover:opacity-100 transition-opacity">FAQ</Link></li>
+            <li><Link to="/contact" className="hover:opacity-100 transition-opacity">Contact Us</Link></li>
             <li><Link to="/faq" className="hover:opacity-100 transition-opacity">Shipping</Link></li>
-            <li><Link to="/faq" className="hover:opacity-100 transition-opacity">Returns</Link></li>
-            <li><Link to="/faq" className="hover:opacity-100 transition-opacity">Warranty</Link></li>
+            <li><Link to="/faq" className="hover:opacity-100 transition-opacity">Returns & Warranty</Link></li>
           </ul>
         </div>
         <div>
-          <h4 className="font-body text-sm font-semibold uppercase tracking-wider mb-4">Company</h4>
-          <ul className="space-y-2 text-sm opacity-70">
-            <li><Link to="/about" className="hover:opacity-100 transition-opacity">Our Story</Link></li>
-            <li><Link to="/about" className="hover:opacity-100 transition-opacity">Quality</Link></li>
-            <li><Link to="/about" className="hover:opacity-100 transition-opacity">Contact</Link></li>
+          <h4 className="font-body text-sm font-semibold uppercase tracking-wider mb-4">Contact Info</h4>
+          <ul className="space-y-3 text-sm opacity-70">
+            <li className="flex items-start gap-2">
+              <Mail className="h-4 w-4 mt-0.5 flex-shrink-0" />
+              <a href="mailto:haaanikaka@outlook.com" className="hover:opacity-100 transition-opacity">haaanikaka@outlook.com</a>
+            </li>
+            <li className="flex items-start gap-2">
+              <Phone className="h-4 w-4 mt-0.5 flex-shrink-0" />
+              <a href="tel:+12139712833" className="hover:opacity-100 transition-opacity">+1 213-971-2833</a>
+            </li>
+            <li className="flex items-start gap-2">
+              <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0" />
+              <span>West St Blue 503 Road, River, WI 53518, USA</span>
+            </li>
           </ul>
+        </div>
+        <div>
+          <h4 className="font-body text-sm font-semibold uppercase tracking-wider mb-4">Secured Payment</h4>
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-sm opacity-70">
+              <ShieldCheck className="h-4 w-4 text-copper" />
+              <span>SSL Encrypted</span>
+            </div>
+            <div className="flex items-center gap-2 text-sm opacity-70">
+              <Lock className="h-4 w-4 text-copper" />
+              <span>Secure Checkout</span>
+            </div>
+            <div className="flex items-center gap-2 text-sm opacity-70">
+              <CreditCard className="h-4 w-4 text-copper" />
+              <span>Visa / Mastercard / Amex</span>
+            </div>
+            <div className="flex gap-2 mt-3">
+              <div className="bg-primary-foreground/10 rounded px-2 py-1 text-xs font-semibold">VISA</div>
+              <div className="bg-primary-foreground/10 rounded px-2 py-1 text-xs font-semibold">MC</div>
+              <div className="bg-primary-foreground/10 rounded px-2 py-1 text-xs font-semibold">AMEX</div>
+              <div className="bg-primary-foreground/10 rounded px-2 py-1 text-xs font-semibold">STRIPE</div>
+            </div>
+          </div>
         </div>
       </div>
       <div className="border-t border-primary-foreground/10 mt-12 pt-8 text-sm opacity-50 text-center">
-        © {new Date().getFullYear()} American Kitchen. All rights reserved.
+        © {new Date().getFullYear()} PanVero. All rights reserved.
       </div>
     </div>
   </footer>
