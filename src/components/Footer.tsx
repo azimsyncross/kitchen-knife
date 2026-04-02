@@ -1,8 +1,44 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, ShieldCheck, CreditCard, Lock } from "lucide-react";
+import { Mail, Phone, MapPin, ShieldCheck, CreditCard, Lock, Send } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
-const Footer = () => (
+const Footer = () => {
+  const [email, setEmail] = useState("");
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    toast.success("Successfully subscribed!", { description: `We'll send updates to ${email}` });
+    setEmail("");
+  };
+
+  return (
   <footer className="bg-primary text-primary-foreground">
+    {/* Newsletter */}
+    <div className="border-b border-primary-foreground/10">
+      <div className="container py-12 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h3 className="font-heading text-xl font-bold mb-1">Join the PanVero Family</h3>
+          <p className="text-sm opacity-70">Get exclusive deals, recipes & new product alerts. No spam, ever.</p>
+        </div>
+        <form onSubmit={handleSubscribe} className="flex w-full md:w-auto gap-2">
+          <Input
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email"
+            className="bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/40 w-full md:w-72"
+          />
+          <Button type="submit" size="default" className="bg-accent text-accent-foreground hover:bg-copper-light rounded flex-shrink-0">
+            Subscribe <Send className="ml-2 h-4 w-4" />
+          </Button>
+        </form>
+      </div>
+    </div>
     <div className="container py-16">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
         <div className="lg:col-span-1">
