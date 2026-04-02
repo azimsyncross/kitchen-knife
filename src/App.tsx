@@ -23,6 +23,7 @@ import CookieConsent from "./components/CookieConsent";
 import NotFound from "./pages/NotFound";
 import Shipping from "./pages/Shipping";
 import ReturnsWarranty from "./pages/ReturnsWarranty";
+import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +33,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <CartProvider>
           <div className="flex flex-col min-h-screen">
             <Navbar />

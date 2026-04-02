@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Shield, Award, DollarSign, Star, ArrowRight } from "lucide-react";
+import { Shield, Award, DollarSign, Star, ArrowRight, Package, Settings, ShieldCheck, Megaphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ProductCard from "@/components/ProductCard";
 import { products, reviews } from "@/data/products";
@@ -8,6 +8,7 @@ import catStainless from "@/assets/cat-stainless.jpg";
 import catNonstick from "@/assets/cat-nonstick.jpg";
 import catBakeware from "@/assets/cat-bakeware.jpg";
 import catSets from "@/assets/cat-sets.jpg";
+import roastedCarrots from "@/assets/roasted-carrots.png";
 
 const categoryImages = [
   { name: "Stainless Steel", slug: "stainless-steel", image: catStainless },
@@ -53,6 +54,70 @@ const Index = () => (
         </div>
       </div>
     </section>
+    {/* The PanVero Difference */}
+    <section className="bg-[#fef4dd] py-20 md:py-28 text-center text-[#111111]">
+      <div className="container">
+        <p className="font-body text-xs font-bold uppercase tracking-[0.3em] mb-4 text-[#111111]/70">Our Promise</p>
+        <h2 className="font-heading text-3xl md:text-5xl font-extrabold mb-16 text-[#111111]">The PanVero Difference</h2>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-12 md:gap-8 max-w-5xl mx-auto">
+          <div className="flex flex-col items-center">
+            <div className="w-28 h-28 md:w-32 md:h-32 rounded-full bg-[#fbbc5b] flex items-center justify-center mb-6 shadow-sm border-4 border-transparent hover:border-white transition-all">
+              <Package className="w-12 h-12 md:w-14 md:h-14 text-white" strokeWidth={1.5} />
+            </div>
+            <h3 className="font-heading text-base md:text-lg font-bold text-[#111111]">Simple Packaging</h3>
+          </div>
+          <div className="flex flex-col items-center">
+            <div className="w-28 h-28 md:w-32 md:h-32 rounded-full bg-[#fbbc5b] flex items-center justify-center mb-6 shadow-sm border-4 border-transparent hover:border-white transition-all">
+              <Settings className="w-12 h-12 md:w-14 md:h-14 text-white" strokeWidth={1.5} />
+            </div>
+            <h3 className="font-heading text-base md:text-lg font-bold text-[#111111]">Factory Direct Pricing</h3>
+          </div>
+          <div className="flex flex-col items-center">
+            <div className="w-28 h-28 md:w-32 md:h-32 rounded-full bg-[#fbbc5b] flex items-center justify-center mb-6 shadow-sm border-4 border-transparent hover:border-white transition-all">
+              <ShieldCheck className="w-12 h-12 md:w-14 md:h-14 text-white" strokeWidth={1.5} />
+            </div>
+            <h3 className="font-heading text-base md:text-lg font-bold text-[#111111]">Limited Lifetime<br />Warranty</h3>
+          </div>
+          <div className="flex flex-col items-center">
+            <div className="w-28 h-28 md:w-32 md:h-32 rounded-full bg-[#fbbc5b] flex items-center justify-center mb-6 shadow-sm border-4 border-transparent hover:border-white transition-all">
+              <Megaphone className="w-12 h-12 md:w-14 md:h-14 text-white" strokeWidth={1.5} />
+            </div>
+            <h3 className="font-heading text-base md:text-lg font-bold text-[#111111]">No Gimmicks</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Split Image & Text section */}
+    <section className="container py-20 md:py-28">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center max-w-6xl mx-auto">
+        <div>
+          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-extrabold text-foreground mb-6 leading-tight">
+            The Best Food is Made in the Home
+          </h2>
+          <p className="text-muted-foreground text-sm md:text-base leading-relaxed mb-6">
+            At PanVero, we understand that culinary traditions often start at home. We know that cooking is more enjoyable when you have the right tools. That's where we excel – crafting enduring top-tier stainless steel cookware right here in the Midwest.
+          </p>
+          <p className="text-muted-foreground text-sm md:text-base leading-relaxed mb-10">
+            Our products are designed to stand the test of time and are priced fairly, so that American families can enjoy the simple pleasures of cooking.
+          </p>
+          <Link to="/shop">
+            <Button size="lg" className="bg-[#111111] text-white hover:bg-black/80 font-body font-bold tracking-[0.2em] uppercase px-8 flex items-center h-12 rounded-sm text-xs">
+              Shop Now
+            </Button>
+          </Link>
+        </div>
+        <div className="rounded-xl overflow-hidden shadow-sm aspect-square md:aspect-auto">
+          <img
+            src={roastedCarrots}
+            alt="Person holding a pan with roasted carrots"
+            className="w-full h-full object-cover rounded-xl"
+          />
+        </div>
+      </div>
+    </section>
+
 
     {/* Featured Products */}
     <section className="container py-20 md:py-28">
@@ -122,6 +187,7 @@ const Index = () => (
         ))}
       </div>
     </section>
+
 
     {/* Reviews */}
     <section className="bg-secondary py-20 md:py-28">
