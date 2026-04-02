@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Clock, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, Send, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -37,6 +37,15 @@ const Contact = () => {
           <div className="bg-secondary rounded-lg p-8 space-y-6">
             <h2 className="font-heading text-xl font-bold text-foreground">Contact Information</h2>
             <div className="space-y-5">
+              <div className="flex gap-4">
+                <div className="flex-shrink-0 w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                  <User className="h-4 w-4 text-copper" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Contact Person</p>
+                  <p className="text-sm text-muted-foreground">{info.name}</p>
+                </div>
+              </div>
               <div className="flex gap-4">
                 <div className="flex-shrink-0 w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
                   <Mail className="h-4 w-4 text-copper" />

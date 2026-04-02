@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, ShieldCheck, CreditCard, Lock, Send, Loader2 } from "lucide-react";
+import { Mail, Phone, MapPin, ShieldCheck, CreditCard, Lock, Send, Loader2, User } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -83,6 +83,10 @@ const Footer = () => {
         <div>
           <h4 className="font-body text-sm font-semibold uppercase tracking-wider mb-4">Contact Info</h4>
           <ul className="space-y-3 text-sm opacity-70">
+            <li className="flex items-start gap-2">
+              <User className="h-4 w-4 mt-0.5 flex-shrink-0" />
+              <span>Centa Roopa</span>
+            </li>
             <li className="flex items-start gap-2">
               <Mail className="h-4 w-4 mt-0.5 flex-shrink-0" />
               <a href="mailto:haaanikaka@outlook.com" className="hover:opacity-100 transition-opacity">haaanikaka@outlook.com</a>
