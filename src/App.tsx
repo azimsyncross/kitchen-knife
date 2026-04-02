@@ -21,6 +21,8 @@ import RefundPolicy from "./pages/RefundPolicy";
 import CookiesPolicy from "./pages/CookiesPolicy";
 import CookieConsent from "./components/CookieConsent";
 import NotFound from "./pages/NotFound";
+import Shipping from "./pages/Shipping";
+import ReturnsWarranty from "./pages/ReturnsWarranty";
 
 const queryClient = new QueryClient();
 
@@ -48,6 +50,8 @@ const App = () => (
                 <Route path="/terms-of-service" element={<TermsOfService />} />
                 <Route path="/refund-policy" element={<RefundPolicy />} />
                 <Route path="/cookies-policy" element={<CookiesPolicy />} />
+                <Route path="/shipping" element={<Shipping />} />
+                <Route path="/returns-warranty" element={<ReturnsWarranty />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </div>

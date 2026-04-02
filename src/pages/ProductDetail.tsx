@@ -24,7 +24,7 @@ const ProductDetail = () => {
 
   const handleAddToCart = () => {
     addItem(product);
-    toast.success(`${product.name} added to cart`);
+    toast.success(`${product.name} added to cart`, { position: "top-left" });
   };
 
   return (

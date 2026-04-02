@@ -9,11 +9,8 @@ const Navbar = () => {
 
   const navLinks = [
     { label: "Shop", to: "/shop" },
-    { label: "Stainless Steel", to: "/shop?category=stainless-steel" },
-    { label: "Nonstick", to: "/shop?category=nonstick" },
-    { label: "Bakeware", to: "/shop?category=bakeware" },
-    { label: "Sets", to: "/shop?category=cookware-sets" },
     { label: "About", to: "/about" },
+    { label: "Contact", to: "/contact" },
   ];
 
   return (

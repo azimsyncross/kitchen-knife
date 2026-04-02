@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, ShieldCheck, CreditCard, Lock, Send } from "lucide-react";
+import { Mail, Phone, MapPin, ShieldCheck, CreditCard, Lock, Send, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -7,12 +7,20 @@ import { Input } from "@/components/ui/input";
 
 const Footer = () => {
   const [email, setEmail] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
+    
+    setIsLoading(true);
+    
+    // Simulate network request
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
     toast.success("Successfully subscribed!", { description: `We'll send updates to ${email}` });
     setEmail("");
+    setIsLoading(false);
   };
 
   return (
@@ -32,9 +40,14 @@ const Footer = () => {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Enter your email"
             className="bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/40 w-full md:w-72"
+            disabled={isLoading}
           />
-          <Button type="submit" size="default" className="bg-accent text-accent-foreground hover:bg-copper-light rounded flex-shrink-0">
-            Subscribe <Send className="ml-2 h-4 w-4" />
+          <Button type="submit" size="default" disabled={isLoading} className="bg-accent text-accent-foreground hover:bg-copper-light rounded flex-shrink-0">
+            {isLoading ? (
+              <>Subscribing <Loader2 className="ml-2 h-4 w-4 animate-spin" /></>
+            ) : (
+              <>Subscribe <Send className="ml-2 h-4 w-4" /></>
+            )}
           </Button>
         </form>
       </div>
@@ -63,8 +76,8 @@ const Footer = () => {
           <ul className="space-y-2 text-sm opacity-70">
             <li><Link to="/faq" className="hover:opacity-100 transition-opacity">FAQ</Link></li>
             <li><Link to="/contact" className="hover:opacity-100 transition-opacity">Contact Us</Link></li>
-            <li><Link to="/faq" className="hover:opacity-100 transition-opacity">Shipping</Link></li>
-            <li><Link to="/faq" className="hover:opacity-100 transition-opacity">Returns & Warranty</Link></li>
+            <li><Link to="/shipping" className="hover:opacity-100 transition-opacity">Shipping</Link></li>
+            <li><Link to="/returns-warranty" className="hover:opacity-100 transition-opacity">Returns & Warranty</Link></li>
           </ul>
         </div>
         <div>
