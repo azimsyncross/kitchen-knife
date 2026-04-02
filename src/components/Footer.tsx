@@ -78,6 +78,7 @@ const Footer = () => (
           <Link to="/privacy-policy" className="hover:opacity-100 transition-opacity">Privacy Policy</Link>
           <Link to="/terms-of-service" className="hover:opacity-100 transition-opacity">Terms of Service</Link>
           <Link to="/refund-policy" className="hover:opacity-100 transition-opacity">Refund Policy</Link>
+          <Link to="/cookies-policy" className="hover:opacity-100 transition-opacity">Cookies Policy</Link>
         </div>
       </div>
     </div>
