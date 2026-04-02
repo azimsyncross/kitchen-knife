@@ -47,10 +47,12 @@ const App = () => (
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/terms-of-service" element={<TermsOfService />} />
                 <Route path="/refund-policy" element={<RefundPolicy />} />
+                <Route path="/cookies-policy" element={<CookiesPolicy />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </div>
             <Footer />
+            <CookieConsent />
           </div>
         </CartProvider>
       </BrowserRouter>
